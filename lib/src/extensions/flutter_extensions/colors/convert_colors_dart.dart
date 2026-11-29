@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_private_typedef_functions
-
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/painting.dart';
 import 'package:flutter_helper_utils/flutter_helper_utils.dart';

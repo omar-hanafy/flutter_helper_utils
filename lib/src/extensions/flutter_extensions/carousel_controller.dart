@@ -151,17 +151,12 @@ extension FHUCarouselControllerExtension on CarouselController {
   double? _tryInferFixedItemExtent(ScrollPosition pos) {
     // This relies on Flutter's internal carousel position exposing `itemExtent`
     // as a public getter. It will throw if SDK internals change.
-    //
-    // ignore: avoid_dynamic_calls
     final dynamicPos = pos as dynamic;
     try {
-      // ignore: avoid_dynamic_calls
       final Object? value = dynamicPos.itemExtent;
       return value is double ? value : null;
-      // ignore: avoid_catching_errors
     } on NoSuchMethodError {
       return null;
-      // ignore: avoid_catching_errors
     } on TypeError {
       return null;
     }
@@ -170,17 +165,12 @@ extension FHUCarouselControllerExtension on CarouselController {
   List<int>? _tryInferFlexWeights(ScrollPosition pos) {
     // This relies on Flutter's internal carousel position exposing `flexWeights`
     // as a public getter. It will throw if SDK internals change.
-    //
-    // ignore: avoid_dynamic_calls
     final dynamicPos = pos as dynamic;
     try {
-      // ignore: avoid_dynamic_calls
       final Object? value = dynamicPos.flexWeights;
       return value is List<int> && value.isNotEmpty ? value : null;
-      // ignore: avoid_catching_errors
     } on NoSuchMethodError {
       return null;
-      // ignore: avoid_catching_errors
     } on TypeError {
       return null;
     }
@@ -190,17 +180,12 @@ extension FHUCarouselControllerExtension on CarouselController {
     // This relies on Flutter's internal carousel position exposing
     // `consumeMaxWeight` as a public getter. It will throw if SDK internals
     // change.
-    //
-    // ignore: avoid_dynamic_calls
     final dynamicPos = pos as dynamic;
     try {
-      // ignore: avoid_dynamic_calls
       final Object? value = dynamicPos.consumeMaxWeight;
       return value is bool ? value : null;
-      // ignore: avoid_catching_errors
     } on NoSuchMethodError {
       return null;
-      // ignore: avoid_catching_errors
     } on TypeError {
       return null;
     }

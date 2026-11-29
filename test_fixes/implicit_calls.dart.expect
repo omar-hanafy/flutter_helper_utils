@@ -1,0 +1,39 @@
+// manual-migration: deprecated_member_use -- rename find manually on bounded type parameters and on computed or null-aware List tear-offs.
+import 'package:flutter_helper_utils/migrate_from_10.dart';
+
+bool before(DateTime? date) => date.isFuture;
+
+DateTime calendarDay(DateTime date) => date.nextDay;
+
+DateTime Function(int) addDays(DateTime date) => date.addDays;
+
+int? Function(bool Function(int)) findEven(List<int> values) => values.firstWhereOrNull;
+
+List<int> copySwap(Iterable<int> values) => values.swapped(0, 1);
+
+bool blank(String? text) => text.isBlank;
+
+bool empty(List<int>? values) => values.isEmptyOrNull;
+
+bool hasEntries(Map<String, int>? values) => values.isNotEmptyOrNull;
+
+int? firstOnSet(Set<int> values) => values.firstWhereOrNull((v) => v.isEven);
+
+int? firstOnNullable(Iterable<int>? values) => values?.firstWhereOrNull((v) => v.isEven);
+
+String? rightToLeft(String? text) => text?.enforceRtl();
+
+String quarter(DateTime date) => date.formatAsyQQQ('en_US');
+
+bool hasText(String text) => text.isNotBlank;
+
+DateTime previous(DateTime date) => date.previousDay;
+
+List<int> makeList() => [2];
+
+int? Function(bool Function(int)) computedTearOff() => makeList().find;
+
+int? Function(bool Function(int))? nullableTearOff(List<int>? values) =>
+    values?.find;
+
+int? bounded<T extends Iterable<int>>(T values) => values.find((v) => v.isEven);

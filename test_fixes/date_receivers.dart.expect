@@ -1,0 +1,30 @@
+import 'package:flutter_helper_utils/migrate_from_10.dart';
+
+List<bool> comparisons(DateTime a, DateTime b) => [
+  a.isSameYearAs(b),
+  a.isSameMonthAs(b),
+  a.isSameDayAs(b),
+  a.isSameHourAs(b),
+  a.isSameMinuteAs(b),
+  a.isSameSecondAs(b),
+  a.isSameMillisecondAs(b),
+  a.isSameMicrosecondAs(b),
+];
+
+List<DateTime> offsets(DateTime a) => [
+  a.addYears(-1),
+  a.addMonths(-1),
+  a.addDays(-1),
+  a.addMinutes(-1),
+  a.addSeconds(-1),
+  a.addMilliseconds(-1),
+  a.addMicroseconds(-1),
+  a.nextDay,
+  a.previousDay,
+];
+
+bool future(DateTime? date) => date.isFuture;
+
+String quarter(DateTime date) => date.formatAsyQQQ('en_US');
+
+bool Function(DateTime) compareDay(DateTime a) => a.isSameDayAs;

@@ -24,11 +24,10 @@ Converts the string to Pascal Case.
 
 ## `toCamelCase`
 
-Converts the string to Camel Case.
+Converts words to camel case. Leading separators are skipped.
 
   ```dart
-  String example = "flutter and dart";
-  print(example.toCamelCase); // Output: "flutterAndDart"
+  print('_flutter and dart'.toCamelCase); // flutterAndDart
   ```
 
 ## `toTitleCase`
@@ -85,23 +84,17 @@ Removes all white spaces from the string.
   print(example.removeWhiteSpaces); // Output: "flutter"
   ```
 
-## `isEmptyOrNull`
+## `isBlank` and `isNotBlank`
 
-Checks if the string is empty or null.
+A nullable string is blank when it is null, empty, or contains only
+whitespace. A single non-whitespace character makes it nonblank.
 
-  ```dart
-  String? example = null;
-  print(example.isEmptyOrNull); // Output: true
-  ```
-
-## `isNotEmptyOrNull`
-
-Checks if the string is not empty or null.
-
-  ```dart
-  String? example = "flutter";
-  print(example.isNotEmptyOrNull); // Output: true
-  ```
+```dart
+String? missing;
+print(missing.isBlank); // true
+print('   '.isBlank); // true
+print(' flutter '.isNotBlank); // true
+```
 
 ## `isPalindrom`
 
@@ -159,11 +152,15 @@ Checks if the string is a valid currency.
 
 ## `isValidPhoneNumber`
 
-Checks if the string is a valid phone number.
+Applies the same phone-number syntax check to `String` and `String?`. A null
+value returns false. To reproduce the 10.x check for a nullable receiver,
+require 9 to 16 UTF-16 code units and `patternValidPhoneNumber.hasMatch(text)`
+after checking for null.
 
   ```dart
-  String example = "+1 123-456-7890";
-  print(example.isValidPhoneNumber); // Output: true
+  bool looksLikePhone(String? text) => text.isValidPhoneNumber;
+  print(looksLikePhone('123')); // true
+  print(looksLikePhone(null)); // false
   ```
 
 ## `isValidEmail`
@@ -401,32 +398,50 @@ Various methods for parsing the string into numbers.
   print(example.tryToNum); // Output: 123
   ```
 
-## `isNotBlank`
-
-Checks if the string is neither null, empty, nor made solely of whitespace characters.
-
-  ```dart
-  String example = "  ";
-  print(example.isNotBlank); // Output: false
-  ```
-
 ## `toCharArray`
 
-Converts the string to a list of characters.
+Returns an empty list for null, empty or whitespace-only input. For other
+strings each Unicode code point becomes one element, including a supplementary
+character such as a smiley. A grapheme made of several code points occupies
+several elements.
 
   ```dart
-  String example = "abc";
-  print(example.toCharArray()); // Output: ["a", "b", "c"]
+  print('A😀'.toCharArray()); // [A, 😀]
   ```
 
-## `insert`
+## `insert` and `mask`
 
-Insert a given string at a specified index.
+`insert` inserts at a UTF-16 code-unit index. `mask` hides the middle of a
+string. Both extensions return `String?`, even on a non-null receiver.
+Use the static `Stringo` methods when you have a non-null input and need a
+non-null result.
 
-  ```dart
-  String example = "abc";
-  print(example.insert(1, "d")); // Output: "adbc"
-  ```
+```dart
+final String? inserted = 'abc'.insert(1, 'd');
+print(inserted); // adbc
+final String masked = Stringo.mask('1234', visibleEnd: 2);
+print(masked); // **34
+```
+
+## `truncate`
+
+The suffix counts towards the requested length in UTF-16 code units. If the
+string needs shortening and the suffix exceeds a positive limit, the result
+is the full suffix.
+
+```dart
+print('Hello World'.truncate(5)); // He...
+```
+
+## `slugify` and `toWords`
+
+`slugify` collapses runs of hyphens, underscores and whitespace to the chosen
+separator. `toWords` skips empty words.
+
+```dart
+print('a--_ b'.slugify(separator: '_')); // a_b
+print('  a  '.toWords); // [a]
+```
 
 ## `isNullOrWhiteSpace`
 

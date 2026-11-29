@@ -42,6 +42,19 @@ final int fluentPrice = selected.toInt(); // 42
 final int secondScore = Convert.toInt(<String>['10', '20'], listIndex: 1); // 20
 ```
 
+## Map values as a list
+
+With `convert_object ^1.1.2` in the main import, `Convert.toList<String>(map)`
+converts each map value to a string. To convert the whole map to one string
+in the resulting list, pass `[map]`.
+
+```dart
+final amounts = {'tea': 4, 'coffee': 6};
+final values = Convert.toList<String>(amounts);
+print(values.join(' + ')); // 4 + 6
+print(Convert.toList<String>([amounts]).single); // {tea: 4, coffee: 6}
+```
+
 ## Handling failed conversions
 
 Strict conversions throw `ConversionException` when conversion fails without

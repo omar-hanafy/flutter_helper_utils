@@ -1,7 +1,7 @@
 import 'package:flutter_helper_utils/flutter_helper_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Launches the v10 example showcase.
+/// Launches the example showcase.
 void main() {
   runApp(const PlatformTypeProvider(child: ShowcaseApp()));
 }
@@ -31,7 +31,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'flutter_helper_utils v10',
+      title: 'flutter_helper_utils',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
       theme: ThemeData(
@@ -60,7 +60,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   }
 }
 
-/// Home screen that presents the main v10 showcase sections.
+/// Home screen for the package showcase.
 class ShowcaseHomePage extends StatefulWidget {
   /// Creates the showcase home screen.
   const ShowcaseHomePage({
@@ -142,7 +142,7 @@ class _ShowcaseHomePageState extends State<ShowcaseHomePage> {
               children: [
                 const _SectionShell(
                   title: 'Capability index',
-                  subtitle: 'A typed feature list that opens focused detail screens with the v10 navigation helpers.',
+                  subtitle: 'Tap a feature to open its detail screen with context.pushPage.',
                   child: SizedBox.shrink(),
                 ),
                 Padding(
@@ -252,8 +252,7 @@ class _ShowcaseHomePageState extends State<ShowcaseHomePage> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
               child: Text(
-                'For migration specifics, read migration_guides.md. '
-                'For everything else, this example is the current v10 reference.',
+                'For migration specifics, read migration_guides.md.',
                 style: theme.bodySmall,
               ),
             ),
@@ -385,7 +384,7 @@ class _HeroCopy extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'flutter_helper_utils v10',
+          'flutter_helper_utils',
           style: theme.labelLarge?.copyWith(
             letterSpacing: 1.4,
             color: theme.primary,
@@ -405,9 +404,8 @@ class _HeroCopy extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
-            'This example is a clean v10 showcase: adaptive layout, parsed colors, '
-            'typed sliver lists, focused BuildContext helpers, and a small opt-in '
-            'sugar layer when you actually want it.',
+            'Explore adaptive layouts, CSS color parsing, typed lists, and '
+            'BuildContext shortcuts.',
             style: theme.titleMedium?.copyWith(height: 1.45),
           ),
         ),
@@ -481,7 +479,7 @@ class _HeroCopy extends StatelessWidget {
           duration: const Duration(milliseconds: 250),
           child: secretUnlocked
               ? Text(
-                  'Unlocked note: v10 is trying to feel smaller on purpose.',
+                  'Three taps completed this MultiTapDetector sequence.',
                   key: const ValueKey('secret'),
                   style: theme.bodyMedium?.copyWith(
                     color: theme.primary,

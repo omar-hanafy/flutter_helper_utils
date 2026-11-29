@@ -1,0 +1,4 @@
+# Keep package lint fixes out of legacy migration fixtures.
+linter:
+  rules:
+    - deprecated_member_use_from_same_package

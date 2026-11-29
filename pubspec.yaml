@@ -1,7 +1,7 @@
 name: flutter_helper_utils
 description: The Flutter Helper Utils Package offers various extensions and helper methods that can make development more efficient.
 repository: https://github.com/omar-hanafy/flutter_helper_utils
-version: 10.0.0
+version: 11.0.0
 topics:
   - utilities
   - helpers
@@ -14,7 +14,7 @@ environment:
   flutter: '>=3.47.7'
 
 dependencies:
-  dart_helper_utils: ^6.1.0
+  dart_helper_utils: ^7.0.1
   flutter:
     sdk: flutter
   intl: ^0.20.3

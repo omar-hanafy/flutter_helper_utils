@@ -1,5 +1,3 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers
-// ignore_for_file: avoid_private_typedef_functions
 import 'dart:math' as math;
 import 'dart:ui';
 

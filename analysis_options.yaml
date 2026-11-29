@@ -1,36 +1,63 @@
-# analysis_options.yaml — publishable packages focus
-# Conservative defaults + strict import/pubspec hygiene for pub.dev
-
 include: package:flutter_lints/flutter.yaml
 
 linter:
   rules:
-    # --- Hygiene that directly affects publishability / maintainability ---
+    # Package imports, public APIs and publishing.
     always_use_package_imports: true
     avoid_relative_lib_imports: true
     depend_on_referenced_packages: true
     implementation_imports: true
-    public_member_api_docs: true
-    secure_pubspec_urls: true               # https:// URLs in pubspec
-
-    library_private_types_in_public_api: true
-
-    # --- Sensible preferences that rarely cause churn ---
-    prefer_single_quotes: true
-    prefer_const_constructors: true
+    secure_pubspec_urls: true
     sort_pub_dependencies: true
+    directives_ordering: true
+    combinators_ordering: true
+    library_private_types_in_public_api: true
+    public_member_api_docs: true
+    comment_references: true
+    avoid_positional_boolean_parameters: true
+    avoid_equals_and_hash_code_on_mutable_classes: true
+    use_setters_to_change_properties: true
+    avoid_returning_this: true
+    prefer_asserts_with_message: true
+    deprecated_member_use_from_same_package: true
 
-    # --- Turn OFF chatty / conflicting style nits ---
-    prefer_relative_imports: false          # conflicts with package imports
-    lines_longer_than_80_chars: true       # let formatter/IDE handle this
-    constant_identifier_names: false        # don’t fight existing APIs
-    avoid_print: false                      # allow prints in packages by default
+    # Async, resource and type safety.
+    unawaited_futures: true
+    avoid_slow_async_io: true
+    cancel_subscriptions: true
+    avoid_type_to_string: true
+    test_types_in_equals: true
+    throw_in_finally: true
+    only_throw_errors: true
+    unnecessary_statements: true
+    no_self_assignments: true
+    no_literal_bool_comparisons: true
+
+    # Dart and Flutter style.
+    prefer_single_quotes: true
+    unnecessary_parenthesis: true
+    avoid_multiple_declarations_per_line: true
+    avoid_bool_literals_in_conditional_expressions: true
+    matching_super_parameters: true
+    use_string_buffers: true
+    use_enums: true
+    document_ignores: true
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    use_colored_box: true
+    use_decorated_box: true
+    sized_box_shrink_expand: true
+
+    prefer_relative_imports: false # Package imports are required.
+    constant_identifier_names: false # Keep existing public names.
+    avoid_print: false
     avoid_redundant_argument_values: false
 
-    # You can re-enable more rules later per repo as you like.
-
 analyzer:
-  # Keep analyzer from touching codegen / tool output
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
@@ -42,26 +69,22 @@ analyzer:
     - "lib/**/generated/**"
     - "build/**"
     - ".dart_tool/**"
+    # These inputs use old APIs so that dart fix can exercise their migrations.
+    - "test_fixes/**"
 
-  # Escalate only the things that matter for publish; keep noise low.
   errors:
-    # Publish-safety: FAIL the build if these are violated
     always_use_package_imports: error
     avoid_relative_lib_imports: error
     depend_on_referenced_packages: error
     implementation_imports: error
     secure_pubspec_urls: error
-
-    # Keep these helpful but non-blocking
+    public_member_api_docs: error
     library_private_types_in_public_api: warning
     directives_ordering: warning
-    use_key_in_widget_constructors: warning        # useful in Flutter libs
+    use_key_in_widget_constructors: warning
     deprecated_member_use_from_same_package: warning
     unawaited_futures: warning
     comment_references: info
-    public_member_api_docs: error                   # pana/doc coverage is separate
-
-    # Quiet common time-wasters
     constant_identifier_names: ignore
-    lines_longer_than_80_chars: ignore
+    lines_longer_than_80_chars: ignore # The formatter owns line width.
     prefer_relative_imports: ignore

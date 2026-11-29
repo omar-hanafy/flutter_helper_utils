@@ -1,23 +1,56 @@
 ---
-title: MediaQuery Extension
+title: Number Extension
 ---
 
 # Number Extension
 
-## `isSuccessHttpResCode`
+## Integer statistics
 
-Checks if the numeric HTTP status code represents a successful response. Currently, 200 and 201 are considered successful.
+On an `Iterable<int>`, `mean`, `median`, `variance` and
+`standardDeviation` return `double`. Variance and standard deviation use
+the population. If an integer is required, choose how to round the result.
 
 ```dart
-final isSuccess = 200.isSuccessHttpResCode;  // true
+final samples = <int>[1, 2];
+print(samples.mean); // 1.5
+print(samples.median); // 1.5
+print(samples.variance); // 0.25
+print(samples.standardDeviation); // 0.5
 ```
 
-## `toHttpResStatus`
+## Integer arithmetic with zero and negative inputs
 
-Converts the numeric HTTP status code to its corresponding `HttpResStatus` enum.
+`bitCount` and `primeFactors` work on the magnitude of a negative integer.
+`lcm` returns zero when either operand is zero. For bases greater than one,
+`isPowerOf` returns false for a nonpositive receiver. For bases of one or
+less, it returns true only when the receiver equals the base.
 
 ```dart
-final status = 404.toHttpResStatus;  // HttpResStatus.notFound
+print((-5).bitCount()); // 2
+print((-12).primeFactors()); // [2, 2, 3]
+print(0.lcm(0)); // 0
+print(0.isPowerOf(2)); // false
+```
+
+## `isSuccessCode`
+
+Checks for a value from 200 inclusive to 300 exclusive. A null status returns false.
+
+```dart
+print(204.isSuccessCode); // true
+print(300.isSuccessCode); // false
+```
+
+## `toHttpStatusMessage`
+
+Returns the status message as a string. Unknown codes also produce
+`'Not Found'`, so use `isNotFoundError` when testing specifically for 404.
+
+```dart
+print(200.toHttpStatusMessage); // OK
+print(404.toHttpStatusMessage); // Not Found
+print(404.isNotFoundError); // true
+print(999.isNotFoundError); // false
 ```
 
 ## `tryToInt`
@@ -46,11 +79,14 @@ final perc = someNum?.percentage(100);  // Calculates percentage
 
 ## `isNegative` & `isPositive`
 
-Checks if the number is negative or positive.
+Both predicates return false for null. A nullable `num` with the value
+`-0.0` is negative, matching the SDK getter on a non-null number.
 
 ```dart
-final bool neg = someNum?.isNegative;
-final bool pos = someNum?.isPositive;
+bool negative(num? value) => value.isNegative;
+print(negative(-0.0)); // true
+print(negative(null)); // false
+print(3.isPositive); // true
 ```
 
 ## `isZeroOrNull`
@@ -63,10 +99,13 @@ final zeroOrNull = someNum?.isZeroOrNull;  // true or false
 
 ## `asBool`
 
-Evaluates the truthiness of a nullable number based on whether it's greater than 0.
+The re-exported `BoolParsingX.asBool` getter returns true for positive
+numbers and false for zero, negative numbers and null.
 
 ```dart
-final bool truthy = someNum?.asBool;  // true or false
+bool truthy(num? value) => value.asBool;
+print(truthy(null)); // false
+print(truthy(2)); // true
 ```
 
 ## `isZero`
@@ -143,10 +182,12 @@ final part = someNum.half; // 10 for 20, 6 for 12
 
 ## `asGreeks`
 
-Converts the number into a more human-readable format using Greek symbols for large numbers.
+Formats large magnitudes with suffixes such as `K`, `M` and `B`, keeping
+the sign.
 
 ```dart
-final greek = someNum.asGreeks; // "1.5M" for 1500000, "2.5B" for 2500000000
+print(1500000.asGreeks()); // 1.5M
+print((-2500000000).asGreeks()); // -2.5B
 ```
 
 ## `delay`

@@ -1,0 +1,23 @@
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    public_member_api_docs: false
+    comment_references: false
+    prefer_asserts_with_message: false
+    avoid_positional_boolean_parameters: false
+    avoid_equals_and_hash_code_on_mutable_classes: false
+    avoid_classes_with_only_static_members: false
+    avoid_print: false
+    prefer_const_constructors: false
+    prefer_const_literals_to_create_immutables: false
+    avoid_redundant_argument_values: false
+    # Tests can register subscription cleanup in tearDown.
+    cancel_subscriptions: false
+    discarded_futures: false
+    prefer_final_locals: false
+    prefer_final_in_for_each: false
+    avoid_dynamic_calls: false
+    unnecessary_lambdas: false
+    avoid_catches_without_on_clauses: false
+    cascade_invocations: false
