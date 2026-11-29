@@ -1,5 +1,3 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers
-// ignore_for_file: avoid_private_typedef_functions
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
@@ -29,16 +27,16 @@ extension FHUStringToColorExtension on String {
   );
 
   /// Whether the string represents a valid color.
-  bool get isValidColor => isNotEmptyOrNull && (isHexColor || toColor != null);
+  bool get isValidColor => isNotBlank && (isHexColor || toColor != null);
 
   /// Checks if the string is a valid hex color code.
-  bool get isHexColor => isNotEmptyOrNull && _hexColorRegex.hasMatch(trim());
+  bool get isHexColor => isNotBlank && _hexColorRegex.hasMatch(trim());
 
   /// Whether this string parses successfully as an `rgb(...)` or `rgba(...)` color.
-  bool get isRgbColor => isNotEmptyOrNull && _parseRgbColor(trim()) != null;
+  bool get isRgbColor => isNotBlank && _parseRgbColor(trim()) != null;
 
   /// Whether this string parses successfully as an `hsl(...)` or `hsla(...)` color.
-  bool get isHslColor => isNotEmptyOrNull && _parseHslColor(trim()) != null;
+  bool get isHslColor => isNotBlank && _parseHslColor(trim()) != null;
 
   /// For modern syntax we additionally require that parsing returns a non-null Color.
   bool get isModernColor {
@@ -376,11 +374,8 @@ extension FHUStringToColorExtension on String {
     if (s == 0) {
       r = g = b = l;
     } else {
-      double hue2rgb(double p, double q, double _t) {
-        // we do that to avoid "Invalid assignment to the parameter 't'." warning
-        // in dart its not recommended to modify the value of the method argument
-        // instead we can do this:
-        var t = _t;
+      double hue2rgb(double p, double q, double hue) {
+        var t = hue;
         if (t < 0) t += 1;
         if (t > 1) t -= 1;
         if (t < 1 / 6) return p + (q - p) * 6 * t;

@@ -2,10 +2,11 @@
 
 Flutter utility package. Public API is `lib/flutter_helper_utils.dart`
 (re-exports ALL of `package:dart_helper_utils` - which itself re-exports
-`collection`, `convert_object`, and five intl symbols - plus this package's
+`collection`, `convert_object`, `stringo`, and five intl symbols - plus this package's
 colors, widgets, platform_env, future helpers, and `sugar.dart`).
 `lib/sugar.dart` alone is the opt-in shortcut surface (context extensions,
-`int.color`, num/Size sugar).
+`int.color`, num/Size sugar). `lib/migrate_from_10.dart` re-exports the
+main library to opt a consumer file into the v10-to-v11 bulk fixes.
 
 ## Validation gates (run before claiming any change done)
 
@@ -13,6 +14,7 @@ colors, widgets, platform_env, future helpers, and `sugar.dart`).
 dart format --output=none --set-exit-if-changed .
 flutter analyze                       # public_member_api_docs is enforced
 flutter test
+python3 tool/verify_migrations.py     # hosted v10 and local migration fixtures
 dart run tool/validate_agent_plugin.dart   # AI plugin/marketplace consistency
 dart pub publish --dry-run            # must stay at 0 warnings
 ```

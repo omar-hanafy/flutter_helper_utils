@@ -4,44 +4,52 @@ title: DateTime Helper
 
 # DateTime Helper
 
-## `isSameHour`
+## `isSameHourAs` and `isSameDayAs`
 
-Determines whether two given `DateTime` objects fall within the same hour.
-
-```dart
-final sameHour = DatesHelper.isSameHour(dateTime1, dateTime2);
-```
-
-## `isSameDay`
-
-Checks if two `DateTime` objects belong to the same day.
+Compare the calendar fields of two dates. If one is local and the other
+is UTC, first convert both to the zone you want to compare.
 
 ```dart
-final sameDay = DatesHelper.isSameDay(dateTime1, dateTime2);
+final first = DateTime.utc(2024, 3, 1, 9, 45);
+final second = DateTime.utc(2024, 3, 1, 10, 15);
+print(first.isSameHourAs(second)); // false
+print(first.isSameDayAs(second)); // true
 ```
 
-## `isSameWeek`
+## `isSameWeekAs`
 
-Determines whether two `DateTime` objects fall within the same week.
+The calendar week starts on Monday and ends on Sunday.
 
 ```dart
-final sameWeek = DatesHelper.isSameWeek(dateTime1, dateTime2);
+final sunday = DateTime.utc(2024, 3, 3);
+print(sunday.isSameWeekAs(sunday.previousDay)); // true
+print(sunday.isSameWeekAs(sunday.nextDay)); // false
 ```
 
-## `diffInDays`
+## `daysDifferenceTo`
 
-Calculates the absolute difference in days between two dates.
+Returns the absolute number of calendar days between the dates. Two
+moments just minutes apart can fall on different dates.
 
 ```dart
-final daysDifference = DatesHelper.diffInDays(to: targetDate, from: referenceDate);
+final late = DateTime.utc(2024, 2, 28, 23, 59);
+final early = DateTime.utc(2024, 2, 29, 0, 1);
+print(late.daysDifferenceTo(early)); // 1
+print(early.daysDifferenceTo(late)); // 1
 ```
 
-## `daysInRange`
+## `daysUpTo`
 
-Generates a sequence of `DateTime` objects representing each day within a specified date range.
+Iterate from the receiver in calendar-day steps. The first value is the
+receiver and iteration stops before the end instant. An end at or before
+the receiver gives an empty iterable.
 
 ```dart
-final dateRange = DatesHelper.daysInRange(startDate, endDate);
+final start = DateTime.utc(2024, 2, 28, 9);
+final end = DateTime.utc(2024, 3, 1, 9);
+print(start.daysUpTo(end).map((date) => date.day).toList()); // [28, 29]
+print(start.daysUpTo(start).isEmpty); // true
 ```
 
-There is a lot of other helpers in the [DateTime Extension](/documentation/date-time-extension)
+For adjacent dates, month boundaries and elapsed-time arithmetic, see the
+[DateTime extension](/documentation/date-time-extension).

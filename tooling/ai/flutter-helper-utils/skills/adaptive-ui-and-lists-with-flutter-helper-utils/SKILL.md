@@ -79,7 +79,7 @@ Assert matrix (violations crash in debug):
 
 Behavior notes:
 
-- In v10, `onEndReached` responds only to the list's own scroll notifications
+- Since v10, `onEndReached` responds only to the list's own scroll notifications
   when remaining extent <= threshold and `isLoadingMore` is false. It prevents
   another request while the callback's returned future is pending, including
   across parent rebuilds. Return the complete fetch operation. In older
@@ -102,9 +102,9 @@ controllers with `hasSingleClient`.
 
 ## Step 0: Inspect the project first
 
-1. Resolved version: `grep -A2 'flutter_helper_utils' pubspec.lock`
-   (10.x documented here; `TypedListView` pre-8.5 had `itemBuilder(item)`
-   and `headerBuilder`/`footerBuilder` - see the migrate skill).
+1. Read the installed `flutter_helper_utils` version in `pubspec.lock`.
+   This skill covers 11.x. For pre-8.5 `TypedListView.itemBuilder(item)` and
+   `headerBuilder`/`footerBuilder`, follow the upgrade skill.
 2. Find existing providers: `grep -rn "PlatformTypeProvider" lib/` -
    nesting a second provider silently re-scopes breakpoints.
 

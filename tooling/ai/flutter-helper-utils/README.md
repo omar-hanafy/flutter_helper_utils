@@ -14,7 +14,7 @@ scripts, no telemetry.
 | `colors-with-flutter-helper-utils` | String-to-Color parsing (CSS vs `0x` hex alpha order), `set*` channel APIs, darken/lighten/shade/tint, WCAG + color-blindness accessibility, reading Colors from Maps/JSON |
 | `migrate-flutter-helper-utils-v8-to-v9` | The v8-to-v9 breaking migration (notifier extraction, color/navigation renames, `dataWhen` to `when`, dart_helper_utils v6 cascade) with detection greps and rename tables |
 | `migrate-flutter-helper-utils-v9-to-v10` | Material UI type migration, minimum SDKs and dependency floors, ancestor lookup and legacy bridge limits |
-| `upgrade-flutter-helper-utils` | Version-aware upgrades: detects the installed version, sequences the v7/v8/v8.5/v9/v10 hops, patch no-ops, future-version fallback |
+| `upgrade-flutter-helper-utils` | Upgrade in order from v7 through v11, including the Dart helper renames, import changes and behavior checks for v10 to v11 |
 
 ## Install - Claude Code
 
@@ -64,8 +64,8 @@ reference repository files and public pub.dev/GitHub URLs - nothing else.
 
 ## Compatibility
 
-- Skills document flutter_helper_utils 10.x (they detect and route older
-  versions to the migration skills).
+- Skills document flutter_helper_utils 11.x and its `dart_helper_utils ^7.0.1`
+  re-export. Use the upgrade skill for earlier versions.
 - Plugin version tracks the package version (`pubspec.yaml` ==
   `.claude-plugin/plugin.json` == `.codex-plugin/plugin.json`), enforced
   by `tool/validate_agent_plugin.dart` in CI.

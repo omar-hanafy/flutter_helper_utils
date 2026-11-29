@@ -1,6 +1,6 @@
 {
   "name": "flutter-helper-utils",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "description": "Package-specific skills for the flutter_helper_utils Flutter package: exact BuildContext/theme/navigation APIs, color parsing and accessibility helpers, adaptive breakpoint UI, TypedListView/TypedSliverList widgets, the v8-to-v9 and v9-to-v10 Material migrations, and version upgrades.",
   "author": {
     "name": "Omar Hanafy",

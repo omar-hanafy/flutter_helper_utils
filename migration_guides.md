@@ -1,3 +1,143 @@
+# Version 11.0.0
+
+Version 11 upgrades the main import to `dart_helper_utils ^7.0.1`, which
+re-exports `stringo` 3.x and `convert_object` 1.1.2 or later in the 1.x
+line. A call such as `[1, 2].mean` now returns `1.5` through the same
+Flutter import that previously returned the integer `1`.
+
+Keep Flutter 3.47.7 or later and Dart 3.13.5 or later. Change the package
+constraint to `flutter_helper_utils: ^11.0.0`. Align any direct constraints
+on the re-exported packages, including in apps that only import `sugar.dart`.
+The Flutter-only shortcuts, Material types and widget APIs carry over from
+10.x. Apps that require Dart Helper Utils 6.x can keep the 10.x constraint while migrating.
+
+## Migrate renamed members
+
+Run `flutter pub get` after changing your constraints. Most old names remain
+available as deprecated aliases. Version 11 also forwards ordinary
+`iterable.find(test)` calls and the two nullable-set checks on
+`DHUNullableSetExtensions`.
+
+For a file that imports the full library and uses the package's names in the
+table below, temporarily switch its import to the migration library. Preserve
+any prefix, such as `as helpers`.
+
+```dart
+import 'package:flutter_helper_utils/migrate_from_10.dart';
+```
+
+```sh
+dart fix --dry-run lib/my_file.dart
+dart fix --apply lib/my_file.dart
+```
+
+Review the edits and switch the import back to
+`package:flutter_helper_utils/flutter_helper_utils.dart`. Run `flutter analyze`
+and your tests. Some deprecated calls still need a manual rename, including
+tear-offs such as `makeList().find`, null-aware receivers, and calls on
+bounded type parameters. Use the table below for the remaining diagnostics.
+
+The temporary import enables this wrapper's name-based bulk fixes. A direct
+`package:dart_helper_utils/dart_helper_utils.dart` import independently
+enables upstream fixes, even with the regular Flutter import. If that file
+also uses app-defined or third-party members with matching names, scope bulk
+fixes to other files. This applies even after you migrate every package call.
+Where the regular Flutter import supplies all the needed symbols, remove
+the direct upstream import. Otherwise migrate that file manually and keep
+it out of package-wide fix runs. Review filtered imports separately.
+
+| 10.x | 11.x |
+| --- | --- |
+| `isAtSameYearAs` through `isAtSameMicrosecondAs` | `isSameYearAs` through `isSameMicrosecondAs` |
+| `addOrSubtractYears`, `Months`, `Days`, `Minutes`, `Seconds`, `Milliseconds`, `Microseconds` | `addYears`, `addMonths`, `addDays`, `addMinutes`, `addSeconds`, `addMilliseconds`, `addMicroseconds` |
+| `date.tomorrow`, `date.yesterday`, `date.isPresent` | `date.nextDay`, `date.previousDay`, `date.isFuture` |
+| `formatASyQQQ`, `enforceRtlIn` | `formatAsyQQQ`, `enforceRtl` |
+| `iterable.swap(i, j)` returning a copy | `iterable.swapped(i, j)`. Keep `List.swap(i, j)` for in-place mutation. |
+| `String?.isEmptyOrNull`, `String?.isNotEmptyOrNull` | `isBlank`, `isNotBlank`. Iterable and map getters keep their names. |
+| `iterable.find(test)` | `iterable.firstWhereOrNull(test)` |
+| `DHUNullableSetExtensions(values)` | `DHUCollectionsExtensionsNS(values)` |
+
+With a restricted `show` or `hide` import, make the replacement extension
+visible. In particular, `show DHUCollectionsExtensions` no longer imports
+`find`. Add `IterableExtension` for `firstWhereOrNull`. Nullable
+iterable helpers belong to `DHUCollectionsExtensionsNS`, and the string
+blank checks belong to `StringChecksExtensions`. Apply the same rule to
+local barrels that re-export a selection of these helpers.
+
+If you hid an old extension to use an app-defined member, the same member
+can become visible under its new owner. The choice of implementation can
+change even when the file compiles. Update the import before running general
+fixes, which can otherwise remove the app extension's import as unused.
+
+| App member to keep | Existing `hide` | Also hide in 11.x |
+| --- | --- | --- |
+| `find` | `DHUCollectionsExtensions` | `FlutterHelperUtilsLegacyFind` |
+| `orEmpty()` on an iterable | `DHUCollectionsExtensions` | `DHUCollectionsExtensionsNS` |
+| `isEmptyOrNull` / `isNotEmptyOrNull` on a string | `StringChecksExtensions` | `DHUNullSafeStringExtensions` |
+
+The new `orEmpty()` also applies to `Iterable<E>?`. With an unrestricted
+import it can take precedence over an app fallback on `Object?`, even if
+the app never needed a `hide` before. Hide `DHUCollectionsExtensionsNS`
+or explicitly call your fallback. Explicit overrides also preserve access
+to other members from the new owner, for example `AppFind(items).find(test)`.
+
+For explicit overrides, replace `DHUCollectionsExtensions(xs).find(test)`
+with `IterableExtension(xs).firstWhereOrNull(test)` and
+`DHUCollectionsExtensions(xs).orEmpty()` with
+`DHUCollectionsExtensionsNS(xs).orEmpty()`. Drop the explicit override
+for `DHUDateExtensions(d).copyWith(...)`, `DHUIntExtensions(n).gcd(m)`
+and `DHUNumExtensions(n).isNegative` to call the SDK members. The SDK GCD
+is nonnegative. The old `DHUIntExtensions(-6).gcd(0)` returned `-6`, and
+`(-6).gcd(0)` returns `6`. The old explicit sign check returned `false`
+for `-0.0`. Use `n < 0` if that matters. For
+`DHUNullSafeNumExtensions(n).asBool`, use `n.asBool` or
+`BoolParsingX(n).asBool`.
+
+## Review types and results
+
+- **Integer statistics.** `mean`, `median`, `variance` and
+  `standardDeviation` on `Iterable<int>` return `double`. Use
+  `values.mean.toInt()` to retain truncation or `.round()` if nearest-integer
+  rounding fits the application. Integer percentiles still return `int`.
+  Nullable numeric `isNegative` now recognizes `-0.0` like the SDK getter.
+- **Calendar dates.** Day, month and year helpers preserve UTC receivers.
+  Local `addDays`, week and business-day traversal follow the calendar
+  across daylight-saving changes. For exactly 24 hours use
+  `date.add(const Duration(days: 1))`. Recheck workarounds for calendar-day
+  differences, wall-clock rounding (`floorTo`, `ceilTo`, `roundTo`), and
+  HTTP date strings, which now take all fields from UTC.
+- **Strings.** `'Hello World'.truncate(5)` gives `'He...'` because the suffix
+  counts toward the limit. `mask` and `insert` return `String?` even when
+  called on a non-null string. To preserve the old treatment of a null
+  receiver, use `Stringo.mask(text ?? '')` or
+  `Stringo.insert(text ?? '', index, value)`. In particular, inserting at
+  zero in a null string used to return `value`. Review custom `slugify`
+  separators, `toWords` output around separators and `toCharArray()` on
+  supplementary Unicode characters.
+- **Validation.** `isDOC`, `isDOCX` and `isXLSX` distinguish their file
+  formats. Use `isWord` or `isExcel` to accept either format in a family.
+  `String?.isValidPhoneNumber` uses the same permissive test as on `String`.
+  Use `patternValidPhoneNumber` when a stricter pattern is required.
+- **Debouncing and streams.** `Debouncer.executionHistory` returns an
+  unmodifiable snapshot of typed records. Read `record.success` or use
+  `history.map((record) => record.toMap()).toList()` for mutable maps.
+  `DebouncerState` drops its `Equatable` base, `props` and `stringify`.
+  Equality compares the state fields even across subclasses. Implement custom
+  equality explicitly if a subclass adds significant state.
+  `bufferCount` and `rateLimit` now track state per broadcast subscription.
+  `rateLimit` starts listening when its result gets a listener.
+- **Static helpers and conversions.** Replace code that subclasses or
+  implements `TimeUtils` or `NumbersHelper` with a wrapper around their
+  static methods. If your lockfile selected `convert_object` before 1.1.2,
+  `Convert.toList<String>(map)` converts each map value. Pass `[map]`
+  to convert the entire map to one string.
+
+For other numeric edge cases, calendar details and string output changes,
+see the release notes for [Dart Helper Utils
+7.0.0](https://pub.dev/packages/dart_helper_utils/versions/7.0.0/changelog),
+[stringo 3.0.0](https://pub.dev/packages/stringo/versions/3.0.0/changelog)
+and [convert_object 1.1.2](https://pub.dev/packages/convert_object/versions/1.1.2/changelog).
+
 # Version 10.0.0
 
 Version 10 moves Material-specific APIs from Flutter's SDK Material library to

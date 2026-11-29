@@ -1,0 +1,216 @@
+# Dart matches extension fixes by spelling, including when a different library
+# declares that name. Only the temporary 10.x migration import enables bulk
+# edits. Ordinary imports keep the user's code intact during dart fix.
+version: 1
+transforms:
+  - title: "Rename isAtSameYearAs to isSameYearAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameYearAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameYearAs}]
+  - title: "Rename isAtSameYearAs to isSameYearAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameYearAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameYearAs}]
+  - title: "Rename isAtSameMonthAs to isSameMonthAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMonthAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameMonthAs}]
+  - title: "Rename isAtSameMonthAs to isSameMonthAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMonthAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameMonthAs}]
+  - title: "Rename isAtSameDayAs to isSameDayAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameDayAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameDayAs}]
+  - title: "Rename isAtSameDayAs to isSameDayAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameDayAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameDayAs}]
+  - title: "Rename isAtSameHourAs to isSameHourAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameHourAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameHourAs}]
+  - title: "Rename isAtSameHourAs to isSameHourAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameHourAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameHourAs}]
+  - title: "Rename isAtSameMinuteAs to isSameMinuteAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMinuteAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameMinuteAs}]
+  - title: "Rename isAtSameMinuteAs to isSameMinuteAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMinuteAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameMinuteAs}]
+  - title: "Rename isAtSameSecondAs to isSameSecondAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameSecondAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameSecondAs}]
+  - title: "Rename isAtSameSecondAs to isSameSecondAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameSecondAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameSecondAs}]
+  - title: "Rename isAtSameMillisecondAs to isSameMillisecondAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMillisecondAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameMillisecondAs}]
+  - title: "Rename isAtSameMillisecondAs to isSameMillisecondAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMillisecondAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameMillisecondAs}]
+  - title: "Rename isAtSameMicrosecondAs to isSameMicrosecondAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMicrosecondAs, inClass: DateTime}
+    changes: [{kind: rename, newName: isSameMicrosecondAs}]
+  - title: "Rename isAtSameMicrosecondAs to isSameMicrosecondAs"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: isAtSameMicrosecondAs, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: isSameMicrosecondAs}]
+  - title: "Rename addOrSubtractYears to addYears"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractYears, inClass: DateTime}
+    changes: [{kind: rename, newName: addYears}]
+  - title: "Rename addOrSubtractYears to addYears"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractYears, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addYears}]
+  - title: "Rename addOrSubtractMonths to addMonths"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMonths, inClass: DateTime}
+    changes: [{kind: rename, newName: addMonths}]
+  - title: "Rename addOrSubtractMonths to addMonths"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMonths, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addMonths}]
+  - title: "Rename addOrSubtractDays to addDays"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractDays, inClass: DateTime}
+    changes: [{kind: rename, newName: addDays}]
+  - title: "Rename addOrSubtractDays to addDays"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractDays, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addDays}]
+  - title: "Rename addOrSubtractMinutes to addMinutes"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMinutes, inClass: DateTime}
+    changes: [{kind: rename, newName: addMinutes}]
+  - title: "Rename addOrSubtractMinutes to addMinutes"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMinutes, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addMinutes}]
+  - title: "Rename addOrSubtractSeconds to addSeconds"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractSeconds, inClass: DateTime}
+    changes: [{kind: rename, newName: addSeconds}]
+  - title: "Rename addOrSubtractSeconds to addSeconds"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractSeconds, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addSeconds}]
+  - title: "Rename addOrSubtractMilliseconds to addMilliseconds"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMilliseconds, inClass: DateTime}
+    changes: [{kind: rename, newName: addMilliseconds}]
+  - title: "Rename addOrSubtractMilliseconds to addMilliseconds"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMilliseconds, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addMilliseconds}]
+  - title: "Rename addOrSubtractMicroseconds to addMicroseconds"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMicroseconds, inClass: DateTime}
+    changes: [{kind: rename, newName: addMicroseconds}]
+  - title: "Rename addOrSubtractMicroseconds to addMicroseconds"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: addOrSubtractMicroseconds, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: addMicroseconds}]
+  - title: "Rename formatASyQQQ to formatAsyQQQ"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: formatASyQQQ, inClass: DateTime}
+    changes: [{kind: rename, newName: formatAsyQQQ}]
+  - title: "Rename formatASyQQQ to formatAsyQQQ"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: formatASyQQQ, inExtension: DHUDateFormatExtension}
+    changes: [{kind: rename, newName: formatAsyQQQ}]
+  - title: "Rename tomorrow to nextDay"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: tomorrow, inClass: DateTime}
+    changes: [{kind: rename, newName: nextDay}]
+  - title: "Rename tomorrow to nextDay"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: tomorrow, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: nextDay}]
+  - title: "Rename yesterday to previousDay"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: yesterday, inClass: DateTime}
+    changes: [{kind: rename, newName: previousDay}]
+  - title: "Rename yesterday to previousDay"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: yesterday, inExtension: DHUDateExtensions}
+    changes: [{kind: rename, newName: previousDay}]
+  - title: "Rename isPresent to isFuture"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: isPresent, inClass: DateTime}
+    changes: [{kind: rename, newName: isFuture}]
+  - title: "Rename isPresent to isFuture"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: isPresent, inExtension: DHUNullableDateExtensions}
+    changes: [{kind: rename, newName: isFuture}]
+  - title: "Rename enforceRtlIn to enforceRtl"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: enforceRtlIn, inClass: String}
+    changes: [{kind: rename, newName: enforceRtl}]
+  - title: "Rename enforceRtlIn to enforceRtl"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: enforceRtlIn, inExtension: DHUBidiStringExtensions}
+    changes: [{kind: rename, newName: enforceRtl}]
+  - title: "Rename find to firstWhereOrNull"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: find, inClass: Iterable}
+    changes: [{kind: rename, newName: firstWhereOrNull}]
+  - title: "Rename DHUNullableSetExtensions to DHUCollectionsExtensionsNS"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], extension: DHUNullableSetExtensions}
+    changes: [{kind: rename, newName: DHUCollectionsExtensionsNS}]
+  - title: "Rename isEmptyOrNull to isBlank"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: isEmptyOrNull, inClass: String}
+    changes: [{kind: rename, newName: isBlank}]
+  - title: "Rename isEmptyOrNull to isBlank"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: isEmptyOrNull, inExtension: StringChecksExtensions}
+    changes: [{kind: rename, newName: isBlank}]
+  - title: "Rename isNotEmptyOrNull to isNotBlank"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: isNotEmptyOrNull, inClass: String}
+    changes: [{kind: rename, newName: isNotBlank}]
+  - title: "Rename isNotEmptyOrNull to isNotBlank"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], getter: isNotEmptyOrNull, inExtension: StringChecksExtensions}
+    changes: [{kind: rename, newName: isNotBlank}]
+  - title: "Rename swap to swapped"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: swap, inClass: Iterable}
+    changes: [{kind: rename, newName: swapped}]
+  - title: "Rename swap to swapped"
+    date: 2026-11-29
+    element: {uris: [migrate_from_10.dart], method: swap, inExtension: DHUCollectionsExtensions}
+    changes: [{kind: rename, newName: swapped}]
+
+  # Offer individual fixes for removed stringo getters and the old set
+  # extension on the regular import. The other aliases explain their new
+  # names in their deprecation messages.
+  - title: "Rename DHUNullableSetExtensions to DHUCollectionsExtensionsNS"
+    date: 2026-11-29
+    bulkApply: false
+    element: {uris: [flutter_helper_utils.dart], extension: DHUNullableSetExtensions}
+    changes: [{kind: rename, newName: DHUCollectionsExtensionsNS}]
+  - title: "Rename isEmptyOrNull to isBlank"
+    date: 2026-11-29
+    bulkApply: false
+    element: {uris: [flutter_helper_utils.dart], getter: isEmptyOrNull, inExtension: StringChecksExtensions}
+    changes: [{kind: rename, newName: isBlank}]
+  - title: "Rename isNotEmptyOrNull to isNotBlank"
+    date: 2026-11-29
+    bulkApply: false
+    element: {uris: [flutter_helper_utils.dart], getter: isNotEmptyOrNull, inExtension: StringChecksExtensions}
+    changes: [{kind: rename, newName: isNotBlank}]

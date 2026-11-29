@@ -29,8 +29,9 @@
   </tr>
 </table>
 
-Version 10 uses the extracted `material_ui` library for Material-specific helpers.
-Requires Flutter 3.47.7+ and Dart 3.13.5+.
+Requires Flutter 3.47.7+ and Dart 3.13.5+. Version 11 re-exports
+`dart_helper_utils` 7.x from the main library and uses the standalone
+`material_ui` library for Material-specific helpers.
 
 ## Documentation
 
@@ -46,8 +47,7 @@ This repository ships a package-specific **agent plugin** for
 not a runtime feature of the Flutter package). It teaches the agent the
 exact flutter_helper_utils APIs - breakpoint/adaptive-UI semantics,
 TypedListView contracts, color parsing and WCAG helpers, navigation and
-theme member names, the v8-to-v9 and v9-to-v10 breaking migrations, and version-aware
-upgrades.
+theme member names, and the migration steps from v8 through v11.
 
 Install in **Claude Code**:
 
@@ -80,7 +80,7 @@ capability list, updating, and uninstalling are in
 
 ```yaml
 dependencies:
-  flutter_helper_utils: ^10.0.0
+  flutter_helper_utils: ^11.0.0
 ```
 
 ## Imports
@@ -235,9 +235,11 @@ Included widgets and widget systems:
 
 ## Migration
 
-Version 10 changes Material-specific API types to `material_ui` and raises the
-SDK and dependency minimums. Read [`migration_guides.md`](migration_guides.md)
-for the v9-to-v10 migration, legacy widget bridge limitations, and earlier hops.
+Upgrading from 10.x changes the Dart helpers reached through the main import.
+Integer statistics return fractional results, calendar operations preserve UTC
+and local calendar days, and some string helpers change their output. The
+[v11 migration guide](migration_guides.md#version-1100) covers the optional
+`migrate_from_10.dart` import for bulk renames and the changes to review by hand.
 
 ## Example
 

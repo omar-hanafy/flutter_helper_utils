@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart' show ItemExtentBuilder;
+import 'package:flutter/widgets.dart';
 
 import 'package:flutter_helper_utils/src/widgets/typed_list_view.dart'
     show ItemKeyBuilder, TypedListViewBuilder;

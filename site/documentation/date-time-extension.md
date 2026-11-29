@@ -83,33 +83,26 @@ DateTime? date = DateTime.utc(2023, 1, 1);
 print(date.toUtcIso);  // Output: "2023-01-01T00:00:00.000Z"
 ```
 
-## isTomorrow
+## isTomorrow, isToday and isYesterday
 
-Checks if the date is tomorrow.
+These predicates compare the receiver's calendar date with the system's
+current local date. They return `false` for a null receiver. Use
+`nextDay` and `previousDay` to get the neighbors of a particular date.
+
 ```dart
-DateTime date = DateTime.now().add(Duration(days: 1));
-print(date.isTomorrow);  // Output: true
+final today = DateTime.now().startOfDay;
+print(today.nextDay.isTomorrow); // true
+print(today.isToday); // true
+print(today.previousDay.isYesterday); // true
 ```
 
-## isToday
-Checks if the date is today.
-```dart
-DateTime date = DateTime.now();
-print(date.isToday);  // Output: true
-```
+## isFuture
 
-## isYesterday
-Checks if the date was yesterday.
-```dart
-DateTime date = DateTime.now().subtract(Duration(days: 1));
-print(date.isYesterday);  // Output: true
-```
+Checks whether a moment is later than now. Returns `false` for null.
 
-## isPresent
-Checks if the date is in the future.
 ```dart
-DateTime date = DateTime.now().add(Duration(days: 1));
-print(date.isPresent);  // Output: true
+final date = DateTime.now().add(const Duration(hours: 1));
+print(date.isFuture); // true
 ```
 
 ## isPast
@@ -133,18 +126,16 @@ DateTime date = DateTime.now();
 print(date.isInThisYear);  // Output: true
 ```
 
-## isFirstDayOfMonth
-Checks if the date is the first day of the month.
-```dart
-DateTime date = DateTime(DateTime.now().year, DateTime.now().month, 1);
-print(date.isFirstDayOfMonth);  // Output: true
-```
+## firstDayOfMonth and lastDayOfMonth
 
-## isLastDayOfMonth
-Checks if the date is the last day of the month.
+The getters return the starts of the month's first and last calendar days in
+the receiver's zone. Use `isSameDayAs` to test whether a date falls on one
+of those days.
+
 ```dart
-DateTime date = DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
-print(date.isLastDayOfMonth);  // Output: true
+final date = DateTime.utc(2024, 2, 29, 9);
+print(date.firstDayOfMonth.toIso8601String()); // 2024-02-01T00:00:00.000Z
+print(date.isSameDayAs(date.lastDayOfMonth)); // true
 ```
 
 ## isLeapYear
@@ -155,11 +146,15 @@ print(date.isLeapYear);  // Output: true
 ```
 
 ## format and tryFormat
-format a DateTime object as a string using a specified format, while tryFormat attempts to do the same but returns null if unsuccessful.
+
+Both methods take an `intl` pattern and an optional locale. `tryFormat`
+returns null for a null receiver. Formatting errors still propagate.
+
 ```dart
-DateTime date = DateTime.now();
-print(date.format("yMd"));  // Output: "2023-01-01"
-print(date.tryFormat("yMd"));  // Output: "2023-01-01" or null
+final date = DateTime.utc(2023, 1, 1);
+print(date.format('yyyy-MM-dd', 'en_US')); // 2023-01-01
+DateTime? missing;
+print(missing.tryFormat('yyyy-MM-dd', 'en_US')); // null
 ```
 
 ## passedDuration
@@ -176,18 +171,16 @@ DateTime date = DateTime.now().add(Duration(days: 1));
 print(date.remainingDuration);  // Output: Duration object
 ```
 
-## passedDays
-Gets the number of days that have passed since the date.
-```dart
-DateTime date = DateTime.now().subtract(Duration(days: 1));
-print(date.passedDays);  // Output: 1
-```
+## passedDays and remainingDays
 
-## remainingDays
-Gets the number of days remaining until the date.
+These count calendar dates on either side of today. A 23- or 25-hour local
+day still counts as one. For elapsed time use `passedDuration` or
+`remainingDuration`.
+
 ```dart
-DateTime date = DateTime.now().add(Duration(days: 1));
-print(date.remainingDays);  // Output: 1
+final today = DateTime.now();
+print(today.previousDay.passedDays); // 1
+print(today.nextDay.remainingDays); // 1
 ```
 
 ## + (Addition)
@@ -206,68 +199,55 @@ Duration duration = Duration(days: 1);
 print(date - duration);  // Output: DateTime object
 ```
 
-## isAtSameYearAs
-Checks if the given DateTime object is in the same year as the current DateTime object. This function does not account for timezones.
+## isSameYearAs through isSameMicrosecondAs
+
+Each method compares calendar fields from the year through the named unit.
+Use `isSameMonthAs`, `isSameDayAs`, `isSameHourAs`, `isSameMinuteAs`,
+`isSameSecondAs` or `isSameMillisecondAs` for intermediate precisions.
+Convert both dates to the same zone first if one is UTC and the other is local
+and you want to compare fields in a common zone.
+
 ```dart
-DateTime dateTime1 = DateTime(2022, 6, 15);
-DateTime dateTime2 = DateTime(2022, 1, 5);
-print(dateTime1.isAtSameYearAs(dateTime2)); // Output: true
+final start = DateTime.utc(2022, 6, 15, 12);
+final end = DateTime.utc(2022, 6, 15, 13);
+print(start.isSameDayAs(end)); // true
+print(start.isSameHourAs(end)); // false
 ```
-
-## isAtSameMonthAs
-Checks if the given DateTime object is in the same month and year as the current DateTime object. This function does not account for timezones.
-```dart
-DateTime dateTime1 = DateTime(2022, 6, 15);
-DateTime dateTime2 = DateTime(2022, 6
-
-, 5);
-print(dateTime1.isAtSameMonthAs(dateTime2)); // Output: true
-```
-
-## isAtSameDayAs
-Checks if the given DateTime object is on the same day, month, and year as the current DateTime object. This function does not account for timezones.
-```dart
-DateTime dateTime1 = DateTime(2022, 6, 15);
-DateTime dateTime2 = DateTime(2022, 6, 15);
-print(dateTime1.isAtSameDayAs(dateTime2)); // Output: true
-```
-
-## isAtSameHourAs
-Checks if the given DateTime object is at the same hour, day, month, and year as the current DateTime object. This function does not account for timezones.
-```dart
-DateTime dateTime1 = DateTime(2022, 6, 15, 12);
-DateTime dateTime2 = DateTime(2022, 6, 15, 12);
-print(dateTime1.isAtSameHourAs(dateTime2)); // Output: true
-```
-
-## isAtSameMinuteAs, isAtSameSecondAs, isAtSameMillisecondAs, isAtSameMicrosecondAs
-These methods provide finer granularity checks, ranging from minutes to microseconds.
 
 ## startOfDay, startOfMonth, startOfYear
-These methods return a new DateTime object representing the start of the day, month, or year of the original DateTime object.
+These getters return the start of the receiver's calendar day, month or year
+in its own zone. A UTC input produces a UTC result.
 
 ```dart
-DateTime dateTime = DateTime(2022, 6, 15, 12, 30);
-print(dateTime.startOfDay); // Output: 2022-06-15 00:00:00.000
+final date = DateTime.utc(2022, 6, 15, 12, 30);
+print(date.startOfDay.toIso8601String()); // 2022-06-15T00:00:00.000Z
 ```
 
-## tomorrow, yesterday
-These methods return a new DateTime object representing the next or previous day.
+## nextDay and previousDay
+
+These getters move one calendar day from the receiver's date, keeping its
+wall-clock time when that time exists. Their result depends on the supplied
+date, so they also work for past or future schedules.
+
 ```dart
-DateTime dateTime = DateTime(2022, 6, 15);
-print(dateTime.tomorrow); // Output: 2022-06-16 00:00:00.000
-print(dateTime.yesterday); // Output: 2022-06-14 00:00:00.000
+final appointment = DateTime.utc(2022, 6, 15, 9);
+print(appointment.nextDay.toIso8601String()); // 2022-06-16T09:00:00.000Z
+print(appointment.previousDay.toIso8601String()); // 2022-06-14T09:00:00.000Z
 ```
 
-## addOrRemoveYears, addOrRemoveMonth, addOrRemoveDay, addOrRemoveMinutes, addOrRemoveSeconds
-These methods allow you to add or remove a certain time unit from the DateTime object. To remove, pass a negative number.
+## addYears and addMonths
+
+Use a negative offset or call `subtractYears` or `subtractMonths` to go
+back. When the target month is shorter, the result uses its last day.
+
 ```dart
-DateTime dateTime = DateTime(2022, 6, 15);
-print(dateTime.addOrRemoveYears(1)); // Output: 2023-06-15 00:00:00.000
+final leapDay = DateTime.utc(2024, 2, 29, 9);
+print(leapDay.addYears(1).toIso8601String()); // 2025-02-28T09:00:00.000Z
+print(leapDay.subtractMonths(2).toIso8601String()); // 2023-12-29T09:00:00.000Z
 ```
 
 ## min, max
-Returns the smaller or larger date between the current and another DateTime object.
+Returns the earlier or later instant, comparing down to the microsecond.
 ```dart
 DateTime dateTime1 = DateTime(2022, 6, 15);
 DateTime dateTime2 = DateTime(2021, 6, 15);
@@ -275,8 +255,13 @@ print(dateTime1.min(dateTime2)); // Output: 2021-06-15 00:00:00.000
 ```
 
 ## addDays, addHours
-These methods add a certain number of days or hours to the DateTime object.
+Use `addDays` for calendar dates and `addHours` for elapsed time. In a
+local zone that moves its clocks forward by an hour, the same time the next
+day can be only 23 hours away. A skipped wall time moves forward by the
+size of the clock change.
 ```dart
-DateTime dateTime = DateTime(2022, 6, 15);
-print(dateTime.addDays(1)); // Output: 2022-06-16 00:00:00.000
+// With the host time zone set to America/New_York:
+final noon = DateTime(2024, 3, 9, 12);
+print(noon.addDays(1).hour); // 12
+print(noon.addHours(24).hour); // 13
 ```

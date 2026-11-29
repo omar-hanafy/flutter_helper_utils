@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 11.0.0
+
+### Breaking
+
+- The main library now exports `dart_helper_utils ^7.0.1`. For integer
+  iterables, `mean`, `median`, `variance` and `standardDeviation` return
+  `double`. Calendar helpers preserve UTC and local calendar days, and
+  debouncer history contains typed records.
+- Re-exported string helpers now use `stringo` 3.x. `truncate` includes the
+  suffix in its length budget. `mask` and `insert` return `String?`.
+  The minimum re-exported `convert_object` version is 1.1.2.
+- Keep using `Iterable.find` and the nullable-set checks while migrating.
+  The main import keeps deprecated forwarding extensions. For bulk renames,
+  temporarily import `package:flutter_helper_utils/migrate_from_10.dart` in
+  each file you want to migrate. See the [v11 migration
+  guide](https://github.com/omar-hanafy/flutter_helper_utils/blob/flutter_helper_utils-v11.0.0/migration_guides.md#version-1100) for removed extension members,
+  restricted imports and changes that require a choice in your app.
+
+### Fixed
+
+- Updated the Android example build for Flutter 3.50.1.
+
 ## 10.0.0
 
 ### Breaking

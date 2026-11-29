@@ -15,8 +15,8 @@ never existed - use the exact names below instead of memory.
 
 1. FHU's own surface: context extensions, colors, widgets, `PlatformEnv`,
    AsyncSnapshot helpers, and everything in `sugar.dart`.
-2. ALL of `package:dart_helper_utils` (DHU) - which itself re-exports all
-   of `collection`, all of `convert_object`, all of `stringo`, and exactly five intl symbols
+2. ALL of `package:dart_helper_utils` (DHU, `^7.0.1` in FHU 11.0.0).
+   DHU re-exports all of `collection`, `convert_object` and `stringo`, and five intl symbols
    (`Bidi`, `BidiFormatter`, `DateFormat`, `Intl`, `NumberFormat`).
 
 `import 'package:flutter_helper_utils/sugar.dart';` ALONE is the opt-in
@@ -35,10 +35,10 @@ Consequences:
 
 ## Step 0: Inspect the project first
 
-1. Resolved version: `grep -A2 'flutter_helper_utils' pubspec.lock`. This
-   skill documents 10.x. For 9.x projects, apply the
-   migrate-flutter-helper-utils-v9-to-v10 skill. For 8.x-or-older projects, use the
-   migrate-flutter-helper-utils-v8-to-v9 skill before writing new code.
+1. Read the `version` field for `flutter_helper_utils` in `pubspec.lock`.
+   This skill documents 11.x. For earlier versions, use
+   upgrade-flutter-helper-utils to apply each migration hop, including the
+   temporary `migrate_from_10.dart` import for bulk renames.
 2. Match existing style: `grep -rn "flutter_helper_utils" lib/ | head` to
    see which import the project uses; do not mix idioms in one file.
 
@@ -46,8 +46,8 @@ Consequences:
 
 Import `package:material_ui/material_ui.dart` directly alongside FHU when
 using Material UI. FHU does not re-export it. The theme, scaffold/messenger,
-feedback, carousel and page-route types belong to `material_ui` in 10.x;
-SDK Material types with identical names are distinct. Match MaterialApp,
+feedback, carousel and page-route types have belonged to `material_ui` since
+10.0.0. SDK Material types with identical names are distinct. Match MaterialApp,
 Theme, Scaffold, SnackBar and CarouselController ancestors/types together.
 Flutter BuildContext, Widget, Color, Navigator and Route remain shared.
 The deprecated MaterialUiCompatibilityBridge only supplies mapped legacy

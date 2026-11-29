@@ -1,4 +1,4 @@
-# flutter_helper_utils 10.x - API quick reference
+# flutter_helper_utils 11.x - API quick reference
 
 Complete per-domain member tables, verified against the package source.
 (g) marks getters. Workflow guidance lives in [../SKILL.md](../SKILL.md).
@@ -9,6 +9,7 @@ Complete per-domain member tables, verified against the package source.
 |---|---|
 | `package:flutter_helper_utils/flutter_helper_utils.dart` | everything: FHU + all of dart_helper_utils (which re-exports collection, convert_object, stringo, and `Bidi`/`BidiFormatter`/`DateFormat`/`Intl`/`NumberFormat` from intl) |
 | `package:flutter_helper_utils/sugar.dart` | opt-in subset: context extensions (carousel, directionality, focus, media query, navigation, on-numbers, scaffold messenger, scroll, theme), num/Size sugar, `int.color`, string `textSize`, platform checks |
+| `package:flutter_helper_utils/migrate_from_10.dart` | Temporary opt-in for v10-to-v11 bulk fixes in files with unrestricted imports. Follow upgrade-flutter-helper-utils and switch back to the main import after reviewing the fixes. |
 
 Material-specific types in this reference are from `material_ui`, imported
 directly by the consumer. SDK Material types are distinct. Shared Flutter
