@@ -18,6 +18,10 @@
   guide](https://github.com/omar-hanafy/flutter_helper_utils/blob/flutter_helper_utils-v11.0.0/migration_guides.md#version-1100) for removed extension members,
   restricted imports and changes that require a choice in your app.
 
+### Fixed
+
+- Updated the Android example build for Flutter 3.50.1.
+
 ## 10.0.0
 
 ### Breaking
